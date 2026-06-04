@@ -26,42 +26,60 @@ Bot de Discord para registrar actividades deportivas diarias y visualizar un cal
 
 Los días con actividades aparecen entre corchetes `[X]`. Usa los botones ◀ / ▶ para navegar entre meses.
 
-## Instalación
+---
 
-### 1. Requisitos
-- Python 3.11+
-- Una aplicación de Discord con un bot token ([Discord Developer Portal](https://discord.com/developers/applications))
+## Deploy en Railway (recomendado)
 
-### 2. Clonar e instalar dependencias
+La forma más fácil de tenerlo corriendo 24/7 sin necesidad de un ordenador encendido.
+
+### 1. Crear la aplicación de Discord
+
+1. Ve a [discord.com/developers/applications](https://discord.com/developers/applications) → **New Application**.
+2. En **Bot** → **Reset Token** → copia el token (guárdalo, solo se ve una vez).
+3. En **Bot**, activa **Message Content Intent**.
+4. En **OAuth2 → URL Generator**: marca `bot` + `applications.commands` y los permisos `Send Messages` y `Embed Links`.
+5. Abre el enlace generado para invitar el bot a tu servidor.
+
+### 2. Desplegar en Railway
+
+1. Ve a [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo**.
+2. Conecta tu cuenta de GitHub y selecciona este repositorio.
+3. Railway detecta automáticamente Python e instala las dependencias.
+4. Ve a **Variables** y añade:
+
+   | Variable | Valor |
+   |---|---|
+   | `DISCORD_TOKEN` | el token que copiaste en el paso 1 |
+
+5. Railway lanza el bot automáticamente. Cada push al repo redespliega solo.
+
+> Todo esto se puede hacer desde el **móvil** en el navegador.
+
+### Persistencia de datos en Railway
+
+Railway tiene sistema de archivos efímero: si el servicio se reinicia, el `.db` se pierde.
+Para datos permanentes, añade un **Volume** desde el panel de Railway:
+
+1. En tu servicio → **Volumes** → **Add Volume** → mount path: `/data`
+2. Añade la variable de entorno `DB_PATH=/data/sports_tracker.db`
+
+Con esto los datos sobreviven reinicios y redeployments.
+
+---
+
+## Instalación local
 
 ```bash
-git clone https://github.com/franx-02/discord-sports-tracker.git
-cd discord-sports-tracker
+git clone https://github.com/franx-02/workout-tracker-bot.git
+cd workout-tracker-bot
 python -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-### 3. Configurar el token
-
-```bash
-cp .env.example .env
-# Edita .env y pega tu DISCORD_TOKEN
-```
-
-### 4. Ejecutar el bot
-
-```bash
+cp .env.example .env            # Edita .env con tu DISCORD_TOKEN
 python bot.py
 ```
 
-## Crear el bot en Discord
-
-1. Ve a [discord.com/developers/applications](https://discord.com/developers/applications) y crea una aplicación.
-2. En **Bot**, activa **Message Content Intent** (aunque no es estrictamente necesario para slash commands).
-3. En **OAuth2 → URL Generator**, marca `bot` + `applications.commands` y los permisos `Send Messages`, `Embed Links`.
-4. Abre el enlace generado para invitar el bot a tu servidor.
-5. Copia el token desde **Bot → Reset Token** y pégalo en `.env`.
+---
 
 ## Deportes con autocompletado
 
@@ -78,9 +96,12 @@ El campo `deporte` del comando `/registrar` muestra sugerencias automáticas:
 ## Estructura del proyecto
 
 ```
-discord-sports-tracker/
-├── bot.py          # Bot principal y todos los slash commands
-├── database.py     # Operaciones SQLite (actividades, estadísticas, racha)
+workout-tracker-bot/
+├── bot.py            # Bot principal y todos los slash commands
+├── database.py       # SQLite: actividades, estadísticas, racha
+├── Procfile          # Para Railway/Heroku
+├── railway.toml      # Configuración de Railway
+├── .python-version   # Python 3.11
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -89,17 +110,15 @@ discord-sports-tracker/
 
 ## Base de datos
 
-SQLite local (`sports_tracker.db`). Esquema:
+SQLite (`sports_tracker.db` por defecto, configurable con `DB_PATH`). Esquema:
 
 ```sql
 CREATE TABLE activities (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id     TEXT NOT NULL,       -- Discord user ID
+    user_id     TEXT NOT NULL,       -- Discord user ID (cada usuario aislado)
     date        TEXT NOT NULL,       -- YYYY-MM-DD
     sport_type  TEXT NOT NULL,
     description TEXT,
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
-
-Cada usuario tiene su historial aislado por `user_id`.
