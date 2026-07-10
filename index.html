@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fishbowl 🐠 — Juego de palabras por equipos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <div id="app">
+    <!-- ============ PANTALLA: INICIO ============ -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="fishbowl-logo">🐠</div>
+        <h1>Fishbowl</h1>
+        <p class="subtitle">Una cosa, una persona y un lugar. Cuatro rondas. Dos equipos. Mucha risa.</p>
+      </div>
+      <div class="card">
+        <h2>¿Cómo se juega?</h2>
+        <ol class="rules">
+          <li>Cada jugador escribe <strong>3 palabras</strong>: una cosa, una persona y un lugar.</li>
+          <li>Se forman <strong>2 equipos</strong>.</li>
+          <li>Se juegan <strong>4 rondas</strong> con las mismas palabras:
+            <ul>
+              <li><strong>Ronda 1:</strong> describe la palabra sin decirla.</li>
+              <li><strong>Ronda 2:</strong> solo <em>una</em> palabra como pista.</li>
+              <li><strong>Ronda 3:</strong> mímica (sin hablar).</li>
+              <li><strong>Ronda 4:</strong> solo un sonido.</li>
+            </ul>
+          </li>
+          <li>Cada turno tiene un tiempo límite. ¡Adivina todas las que puedas!</li>
+        </ol>
+        <button class="btn btn-primary btn-lg" id="btn-start">Empezar a jugar</button>
+        <button class="btn btn-ghost" id="btn-resume" hidden>Continuar partida guardada</button>
+      </div>
+      <footer class="foot">Se juega pasando un solo dispositivo entre los jugadores.</footer>
+    </section>
+
+    <!-- ============ PANTALLA: JUGADORES ============ -->
+    <section class="screen" id="screen-players">
+      <header class="topbar">
+        <button class="btn btn-icon" data-back="screen-home">←</button>
+        <h2>Jugadores</h2>
+        <span></span>
+      </header>
+      <div class="card">
+        <p class="hint">Añade al menos <strong>2 jugadores</strong>. Todos escribirán sus palabras y se repartirán en equipos.</p>
+        <form id="form-add-player" class="inline-form" autocomplete="off">
+          <input type="text" id="input-player" placeholder="Nombre del jugador" maxlength="24" />
+          <button type="submit" class="btn btn-primary">Añadir</button>
+        </form>
+        <ul class="player-list" id="player-list"></ul>
+      </div>
+      <div class="card settings-card">
+        <h3>Ajustes de partida</h3>
+        <label class="field">
+          <span>Palabras por jugador</span>
+          <select id="sel-words-per-player">
+            <option value="3" selected>3 (una cosa, una persona, un lugar)</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Segundos por turno</span>
+          <select id="sel-seconds">
+            <option value="30">30</option>
+            <option value="45">45</option>
+            <option value="60" selected>60</option>
+            <option value="75">75</option>
+            <option value="90">90</option>
+          </select>
+        </label>
+      </div>
+      <div class="sticky-actions">
+        <button class="btn btn-primary btn-lg" id="btn-to-words">Continuar a escribir palabras</button>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA: ESCRIBIR PALABRAS ============ -->
+    <section class="screen" id="screen-words">
+      <header class="topbar">
+        <span></span>
+        <h2>Escribir palabras</h2>
+        <span></span>
+      </header>
+
+      <!-- Sub-vista: pasar el dispositivo -->
+      <div class="card center-card" id="words-pass">
+        <div class="big-emoji">📱➡️</div>
+        <p class="hint">Pásale el dispositivo a…</p>
+        <h1 class="turn-name" id="words-player-name">—</h1>
+        <p class="hint">Nadie más debe mirar. Cuando esté listo, empieza.</p>
+        <button class="btn btn-primary btn-lg" id="btn-words-ready">Estoy listo/a</button>
+        <p class="progress-text" id="words-progress"></p>
+      </div>
+
+      <!-- Sub-vista: formulario de palabras -->
+      <div class="card" id="words-form" hidden>
+        <h3 id="words-form-title">Tus palabras</h3>
+        <p class="hint">Escribe palabras que los demás puedan adivinar. ¡No las digas en voz alta!</p>
+        <form id="form-words"></form>
+        <button class="btn btn-primary btn-lg" id="btn-words-submit">Guardar y pasar</button>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA: EQUIPOS ============ -->
+    <section class="screen" id="screen-teams">
+      <header class="topbar">
+        <span></span>
+        <h2>Equipos</h2>
+        <span></span>
+      </header>
+      <div class="card">
+        <p class="hint">Estos son los equipos. Puedes barajar o mover jugadores tocándolos.</p>
+        <div class="teams-grid">
+          <div class="team-col" data-team="0">
+            <div class="team-head">
+              <input class="team-name-input" data-team="0" value="Equipo 1" maxlength="20" />
+            </div>
+            <ul class="team-list" id="team-list-0"></ul>
+          </div>
+          <div class="team-col" data-team="1">
+            <div class="team-head">
+              <input class="team-name-input" data-team="1" value="Equipo 2" maxlength="20" />
+            </div>
+            <ul class="team-list" id="team-list-1"></ul>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="btn-shuffle">🔀 Barajar equipos</button>
+      </div>
+      <div class="sticky-actions">
+        <button class="btn btn-primary btn-lg" id="btn-to-game">¡Empezar la Ronda 1!</button>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA: JUEGO ============ -->
+    <section class="screen" id="screen-game">
+      <!-- Sub-vista: intro de ronda -->
+      <div class="card center-card round-intro" id="game-round-intro">
+        <div class="round-badge" id="round-badge">Ronda 1</div>
+        <div class="big-emoji" id="round-emoji">🗣️</div>
+        <h1 id="round-title">Describe la palabra</h1>
+        <p class="hint" id="round-desc">Explica la palabra con otras palabras, pero <strong>sin decirla</strong> ni usar palabras derivadas.</p>
+        <button class="btn btn-primary btn-lg" id="btn-round-start">Entendido</button>
+      </div>
+
+      <!-- Sub-vista: pasar dispositivo al jugador que describe -->
+      <div class="card center-card" id="game-pass" hidden>
+        <div class="scoreboard mini" id="pass-scoreboard"></div>
+        <p class="hint">Turno de</p>
+        <h1 class="turn-name" id="game-player-name">—</h1>
+        <p class="team-tag" id="game-team-name">—</p>
+        <p class="hint">Describe para tu equipo. Los demás, ¡a adivinar!</p>
+        <p class="progress-text" id="game-bowl-count"></p>
+        <button class="btn btn-primary btn-lg" id="btn-turn-start">Empezar turno</button>
+      </div>
+
+      <!-- Sub-vista: turno activo -->
+      <div class="card play-card" id="game-play" hidden>
+        <div class="play-top">
+          <div class="timer" id="timer">60</div>
+          <div class="turn-score">Esta ronda: <span id="turn-got">0</span></div>
+        </div>
+        <div class="word-box">
+          <span class="word-kind" id="word-kind"></span>
+          <div class="word" id="current-word">—</div>
+        </div>
+        <div class="play-actions">
+          <button class="btn btn-skip" id="btn-skip">Pasar ⏭️</button>
+          <button class="btn btn-got" id="btn-got">¡Adivinada! ✅</button>
+        </div>
+        <p class="bowl-remaining" id="bowl-remaining"></p>
+      </div>
+
+      <!-- Sub-vista: fin de turno -->
+      <div class="card center-card" id="game-turn-end" hidden>
+        <div class="big-emoji">⏱️</div>
+        <h1>¡Se acabó el tiempo!</h1>
+        <p class="turn-summary" id="turn-summary"></p>
+        <div class="scoreboard" id="turnend-scoreboard"></div>
+        <button class="btn btn-primary btn-lg" id="btn-next-turn">Siguiente turno</button>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA: RESULTADOS ============ -->
+    <section class="screen" id="screen-results">
+      <div class="card center-card">
+        <div class="big-emoji" id="result-emoji">🏆</div>
+        <h1 id="result-title">¡Fin del juego!</h1>
+        <p class="hint" id="result-winner"></p>
+        <div class="scoreboard big" id="final-scoreboard"></div>
+        <table class="round-table" id="round-table"></table>
+        <div class="results-actions">
+          <button class="btn btn-primary btn-lg" id="btn-play-again">Jugar otra vez (mismos jugadores)</button>
+          <button class="btn btn-ghost" id="btn-new-game">Nueva partida</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast de avisos -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
