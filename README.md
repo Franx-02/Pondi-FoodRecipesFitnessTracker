@@ -32,9 +32,13 @@ reconciles the existing plan rather than throwing it away.
 ```bash
 npm install
 npm start          # then press i / a, or scan the QR with Expo Go
-npm run ios
-npm run android
+npm run ios        # iOS simulator (macOS only)
+npm run android    # Android emulator
+npm run web        # quick look in a browser, no device needed
 ```
+
+The fastest way onto a real phone is `npm start` and scanning the QR code with
+[Expo Go](https://expo.dev/go) — no build, no Xcode, no Android Studio.
 
 ## Tests
 
