@@ -6,9 +6,9 @@ import { SUPERMARKETS } from '@/data/supermarkets';
 import { useHerbiStore } from '@/store/useHerbiStore';
 
 function priceBlurb(priceIndex: number): string {
-  if (priceIndex <= 0.9) return 'Budget prices, list ordered for their aisles';
-  if (priceIndex >= 1.15) return 'Premium prices, list ordered for their aisles';
-  return 'Mid-market prices, list ordered for their aisles';
+  if (priceIndex <= 0.9) return 'Precios bajos, lista ordenada por sus pasillos';
+  if (priceIndex >= 1.15) return 'Precios altos, lista ordenada por sus pasillos';
+  return 'Precios medios, lista ordenada por sus pasillos';
 }
 
 export default function SupermarketStep() {
@@ -21,8 +21,8 @@ export default function SupermarketStep() {
       testID="supermarket-screen"
       step={6}
       totalSteps={7}
-      title="Where do you shop?"
-      subtitle="This sets your prices and the order of your shopping list."
+      title="¿Dónde compras?"
+      subtitle="Esto fija tus precios y el orden de la lista de la compra."
       onPrimary={() => router.push('/onboarding/budget')}
     >
       {SUPERMARKETS.map((supermarket) => (

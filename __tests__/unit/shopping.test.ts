@@ -5,9 +5,9 @@ import { roundMoney } from '@/domain/pricing';
 import { buildShoppingList, recipeTitlesFor, shoppingListTotal } from '@/domain/shopping';
 import type { Catalog, Recipe, WeekPlan } from '@/domain/types';
 
-const tesco = resolveSupermarket('tesco');
+const mercadona = resolveSupermarket('mercadona');
 const aldi = resolveSupermarket('aldi');
-const waitrose = resolveSupermarket('waitrose');
+const corteIngles = resolveSupermarket('corte-ingles');
 
 function testRecipe(id: string, ingredients: [string, number][]): Recipe {
   return {
@@ -44,29 +44,29 @@ function planOf(recipeIds: string[], servings = 2): WeekPlan {
 
 describe('buildShoppingList', () => {
   it('rounds a part-pack up to one whole pack', () => {
-    // 200g of a 1000g bag of rice still means buying the bag.
+    // 200 g de una bolsa de 1 kg de arroz siguen obligando a comprar la bolsa.
     const catalog = fixtureCatalog([testRecipe('a', [['basmati', 200]])]);
-    const list = buildShoppingList(planOf(['a']), catalog, tesco);
+    const list = buildShoppingList(planOf(['a']), catalog, mercadona);
     const line = list.aisles.flatMap((aisle) => aisle.lines)[0]!;
     expect(line.requiredQuantity).toBe(200);
     expect(line.packs).toBe(1);
-    expect(line.lineCost).toBe(1.9);
+    expect(line.lineCost).toBe(2.4);
   });
 
   it('buys a second pack once the first is exceeded', () => {
     const catalog = fixtureCatalog([testRecipe('a', [['basmati', 1001]])]);
-    const line = buildShoppingList(planOf(['a']), catalog, tesco).aisles.flatMap((a) => a.lines)[0]!;
+    const line = buildShoppingList(planOf(['a']), catalog, mercadona).aisles.flatMap((a) => a.lines)[0]!;
     expect(line.packs).toBe(2);
-    expect(line.lineCost).toBe(3.8);
+    expect(line.lineCost).toBe(4.8);
   });
 
   it('does not buy a spare pack for floating point dust', () => {
-    // 400g of chopped tomatoes split across two meals must stay at one tin.
+    // 400 g de tomate troceado repartidos entre dos comidas siguen siendo una lata.
     const catalog = fixtureCatalog([
       testRecipe('a', [['chopped-tomato', 133.333]]),
       testRecipe('b', [['chopped-tomato', 266.667]]),
     ]);
-    const line = buildShoppingList(planOf(['a', 'b']), catalog, tesco).aisles.flatMap(
+    const line = buildShoppingList(planOf(['a', 'b']), catalog, mercadona).aisles.flatMap(
       (a) => a.lines
     )[0]!;
     expect(line.packs).toBe(1);
@@ -77,17 +77,17 @@ describe('buildShoppingList', () => {
       testRecipe('a', [['basmati', 300]]),
       testRecipe('b', [['basmati', 300]]),
     ]);
-    const list = buildShoppingList(planOf(['a', 'b']), catalog, tesco);
+    const list = buildShoppingList(planOf(['a', 'b']), catalog, mercadona);
     const line = list.aisles.flatMap((aisle) => aisle.lines)[0]!;
     expect(line.requiredQuantity).toBe(600);
     expect(line.packs).toBe(1);
     expect(line.recipeIds).toEqual(['a', 'b']);
-    expect(list.total).toBe(1.9);
+    expect(list.total).toBe(2.4);
   });
 
   it('scales quantities with the servings on each meal', () => {
     const catalog = fixtureCatalog([testRecipe('a', [['basmati', 200]])]);
-    const list = buildShoppingList(planOf(['a'], 6), catalog, tesco);
+    const list = buildShoppingList(planOf(['a'], 6), catalog, mercadona);
     const line = list.aisles.flatMap((aisle) => aisle.lines)[0]!;
     // Base recipe serves 2, so 6 servings is triple.
     expect(line.requiredQuantity).toBe(600);
@@ -101,9 +101,9 @@ describe('buildShoppingList', () => {
         ['basmati', 200],
       ]),
     ]);
-    const list = buildShoppingList(planOf(['a']), catalog, tesco);
+    const list = buildShoppingList(planOf(['a']), catalog, mercadona);
     const fruitVeg = list.aisles.find((aisle) => aisle.aisle === 'fruit-veg');
-    expect(fruitVeg?.lines.map((line) => line.name)).toEqual(['Carrot', 'Onion']);
+    expect(fruitVeg?.lines.map((line) => line.name)).toEqual(['Cebolla', 'Zanahoria']);
     expect(list.aisles.map((aisle) => aisle.aisle)).toContain('cupboard');
   });
 
@@ -114,12 +114,14 @@ describe('buildShoppingList', () => {
         ['chicken-breast', 300],
       ]),
     ]);
-    const tescoOrder = buildShoppingList(planOf(['a']), catalog, tesco).aisles.map((a) => a.aisle);
-    const waitroseOrder = buildShoppingList(planOf(['a']), catalog, waitrose).aisles.map(
+    const mercadonaOrder = buildShoppingList(planOf(['a']), catalog, mercadona).aisles.map(
       (a) => a.aisle
     );
-    expect(tescoOrder).toEqual(['fruit-veg', 'meat-fish']);
-    expect(waitroseOrder).toEqual(['fruit-veg', 'meat-fish']);
+    const corteInglesOrder = buildShoppingList(planOf(['a']), catalog, corteIngles).aisles.map(
+      (a) => a.aisle
+    );
+    expect(mercadonaOrder).toEqual(['fruit-veg', 'meat-fish']);
+    expect(corteInglesOrder).toEqual(['fruit-veg', 'meat-fish']);
 
     const aldiOrder = buildShoppingList(
       planOf(['a']),
@@ -136,7 +138,7 @@ describe('buildShoppingList', () => {
         ['basmati', 200],
       ]),
     ]);
-    const list = buildShoppingList(planOf(['a']), catalog, tesco);
+    const list = buildShoppingList(planOf(['a']), catalog, mercadona);
     const subtotalSum = roundMoney(list.aisles.reduce((sum, aisle) => sum + aisle.subtotal, 0));
     expect(list.total).toBe(subtotalSum);
     expect(list.itemCount).toBe(2);
@@ -145,12 +147,12 @@ describe('buildShoppingList', () => {
   it('is cheaper at a budget retailer than a premium one', () => {
     const plan = planOf(CATALOG.recipes.slice(0, 5).map((recipe) => recipe.id));
     expect(shoppingListTotal(plan, CATALOG, aldi)).toBeLessThan(
-      shoppingListTotal(plan, CATALOG, waitrose)
+      shoppingListTotal(plan, CATALOG, corteIngles)
     );
   });
 
   it('returns an empty list for an empty plan', () => {
-    const list = buildShoppingList(planOf([]), CATALOG, tesco);
+    const list = buildShoppingList(planOf([]), CATALOG, mercadona);
     expect(list.aisles).toEqual([]);
     expect(list.total).toBe(0);
     expect(list.itemCount).toBe(0);
@@ -161,12 +163,12 @@ describe('buildShoppingList', () => {
       weekStart: '2026-08-03',
       meals: [{ dayIndex: 0, recipeId: 'deleted-recipe', servings: 2 }],
     };
-    expect(buildShoppingList(plan, CATALOG, tesco).itemCount).toBe(0);
+    expect(buildShoppingList(plan, CATALOG, mercadona).itemCount).toBe(0);
   });
 
   it('prices a real week above zero and lists every ingredient once', () => {
     const plan = planOf(CATALOG.recipes.slice(0, 5).map((recipe) => recipe.id));
-    const list = buildShoppingList(plan, CATALOG, tesco);
+    const list = buildShoppingList(plan, CATALOG, mercadona);
     const ids = list.aisles.flatMap((aisle) => aisle.lines).map((line) => line.ingredientId);
     expect(list.total).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
@@ -176,27 +178,27 @@ describe('buildShoppingList', () => {
 describe('recipeTitlesFor', () => {
   it('names the recipes a line came from', () => {
     const plan = planOf(['beef-chilli', 'veggie-chilli']);
-    const list = buildShoppingList(plan, CATALOG, tesco);
+    const list = buildShoppingList(plan, CATALOG, mercadona);
     const kidneyBeans = list.aisles
       .flatMap((aisle) => aisle.lines)
       .find((line) => line.ingredientId === 'kidney-bean');
     expect(kidneyBeans).toBeDefined();
     expect(recipeTitlesFor(kidneyBeans!, CATALOG).sort()).toEqual([
-      'Smoky beef chilli',
-      'Three bean veggie chilli',
+      'Chili de ternera ahumado',
+      'Chili vegano de tres alubias',
     ]);
   });
 
   it('drops ids with no matching recipe', () => {
     const line = {
       ingredientId: 'onion',
-      name: 'Onion',
+      name: 'Cebolla',
       aisle: 'fruit-veg' as const,
       unit: 'unit' as const,
       requiredQuantity: 1,
       packs: 1,
       packSize: 3,
-      lineCost: 0.95,
+      lineCost: 1.1,
       recipeIds: ['nope'],
     };
     expect(recipeTitlesFor(line, CATALOG)).toEqual([]);

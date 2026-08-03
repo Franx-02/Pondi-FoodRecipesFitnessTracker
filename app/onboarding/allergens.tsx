@@ -15,9 +15,9 @@ export default function AllergensStep() {
       testID="allergens-screen"
       step={3}
       totalSteps={7}
-      title="Anything to avoid?"
-      subtitle="Pick as many as you need, or skip straight past."
-      primaryLabel={avoided.length === 0 ? 'None of these' : 'Continue'}
+      title="¿Algo que evitar?"
+      subtitle="Marca los que necesites, o pasa de largo."
+      primaryLabel={avoided.length === 0 ? 'Ninguno' : 'Continuar'}
       onPrimary={() => router.push('/onboarding/dislikes')}
     >
       {ALLERGEN_OPTIONS.map((option) => (

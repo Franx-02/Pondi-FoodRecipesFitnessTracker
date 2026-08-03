@@ -43,7 +43,7 @@ describe('the recipe screen', () => {
       `${CARBONARA.nutritionPerServing.calories}`
     );
     expect(screen.getByTestId('nutrition-protein')).toHaveTextContent(
-      `${CARBONARA.nutritionPerServing.protein}g`
+      `${CARBONARA.nutritionPerServing.protein} g`
     );
   });
 
@@ -63,7 +63,7 @@ describe('the recipe screen', () => {
     const before = screen.getByTestId('recipe-cost').props.children;
 
     act(() => {
-      store().setPreferences({ supermarketId: 'waitrose' });
+      store().setPreferences({ supermarketId: 'corte-ingles' });
     });
 
     await waitFor(() =>
@@ -99,8 +99,18 @@ describe('scaling the servings', () => {
 
   it('raises the cost with the servings', async () => {
     const user = await renderRecipe();
-    const forTwo = estimateRecipeCost(CARBONARA, 2, resolveSupermarket('tesco'), CATALOG.ingredients);
-    const forFour = estimateRecipeCost(CARBONARA, 4, resolveSupermarket('tesco'), CATALOG.ingredients);
+    const forTwo = estimateRecipeCost(
+      CARBONARA,
+      2,
+      resolveSupermarket('mercadona'),
+      CATALOG.ingredients
+    );
+    const forFour = estimateRecipeCost(
+      CARBONARA,
+      4,
+      resolveSupermarket('mercadona'),
+      CATALOG.ingredients
+    );
 
     expect(screen.getByTestId('recipe-cost')).toHaveTextContent(formatMoney(forTwo));
 
@@ -130,7 +140,7 @@ describe('adding to the week', () => {
 
     expect(store().plan.meals.find((meal) => meal.dayIndex === 0)?.recipeId).toBe('carbonara');
     await waitFor(() =>
-      expect(screen.getByTestId('recipe-notice')).toHaveTextContent(/Added to Monday/)
+      expect(screen.getByTestId('recipe-notice')).toHaveTextContent(/Añadida al lunes/)
     );
   });
 
@@ -141,7 +151,7 @@ describe('adding to the week', () => {
     await renderRecipe();
 
     expect(screen.getByTestId('recipe-add')).toBeDisabled();
-    expect(screen.getByTestId('recipe-add')).toHaveTextContent(/Already on your plan/);
+    expect(screen.getByTestId('recipe-add')).toHaveTextContent(/Ya está en tu plan/);
   });
 
   it('says the week is full when there is nowhere to put it', async () => {
@@ -156,7 +166,7 @@ describe('adding to the week', () => {
     await user.press(screen.getByTestId('recipe-add'));
 
     await waitFor(() =>
-      expect(screen.getByTestId('recipe-notice')).toHaveTextContent(/Your week is full/)
+      expect(screen.getByTestId('recipe-notice')).toHaveTextContent(/Tu semana está completa/)
     );
   });
 });

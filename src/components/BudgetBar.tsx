@@ -27,7 +27,7 @@ export function BudgetBar({ summary, compact = false }: BudgetBarProps) {
         <Text testID="budget-total" style={styles.total}>
           {formatMoney(summary.total)}
         </Text>
-        <Text style={styles.budget}>of {formatMoney(summary.budget)}</Text>
+        <Text style={styles.budget}>de {formatMoney(summary.budget)}</Text>
       </View>
       <View style={[styles.track, { backgroundColor: tone.track }]}>
         <View testID="budget-fill" style={[styles.fill, { width, backgroundColor: tone.fill }]} />
@@ -37,7 +37,7 @@ export function BudgetBar({ summary, compact = false }: BudgetBarProps) {
           {budgetMessage(summary)}
         </Text>
         {summary.servings > 0 ? (
-          <Text style={styles.perServing}>{formatMoney(summary.costPerServing)} a serving</Text>
+          <Text style={styles.perServing}>{formatMoney(summary.costPerServing)} por ración</Text>
         ) : null}
       </View>
     </View>

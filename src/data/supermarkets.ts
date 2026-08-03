@@ -1,14 +1,14 @@
 import type { AisleId, Supermarket } from '@/domain/types';
 
 export const AISLE_LABELS: Record<AisleId, string> = {
-  'fruit-veg': 'Fruit & veg',
-  'meat-fish': 'Meat & fish',
-  'dairy-eggs': 'Dairy & eggs',
-  bakery: 'Bakery',
-  cupboard: 'Cupboard',
-  'herbs-spices': 'Herbs & spices',
-  frozen: 'Frozen',
-  'world-foods': 'World foods',
+  'fruit-veg': 'Frutas y verduras',
+  'meat-fish': 'Carnicería y pescadería',
+  'dairy-eggs': 'Lácteos y huevos',
+  bakery: 'Panadería',
+  cupboard: 'Despensa',
+  'herbs-spices': 'Especias',
+  frozen: 'Congelados',
+  'world-foods': 'Internacional',
 };
 
 export const AISLE_EMOJI: Record<AisleId, string> = {
@@ -22,7 +22,8 @@ export const AISLE_EMOJI: Record<AisleId, string> = {
   'world-foods': '🌏',
 };
 
-const STANDARD_ORDER: AisleId[] = [
+/** Most Spanish supermarkets lay the shop out in roughly this order. */
+const DEFAULT_ORDER: AisleId[] = [
   'fruit-veg',
   'bakery',
   'meat-fish',
@@ -37,28 +38,55 @@ export const SUPERMARKETS: Supermarket[] = [
   {
     id: 'aldi',
     name: 'Aldi',
-    priceIndex: 0.82,
-    aisleOrder: ['fruit-veg', 'bakery', 'cupboard', 'herbs-spices', 'world-foods', 'meat-fish', 'dairy-eggs', 'frozen'],
+    priceIndex: 0.88,
+    aisleOrder: [
+      'fruit-veg',
+      'bakery',
+      'cupboard',
+      'herbs-spices',
+      'world-foods',
+      'meat-fish',
+      'dairy-eggs',
+      'frozen',
+    ],
   },
   {
     id: 'lidl',
     name: 'Lidl',
-    priceIndex: 0.84,
-    aisleOrder: ['bakery', 'fruit-veg', 'cupboard', 'herbs-spices', 'world-foods', 'meat-fish', 'dairy-eggs', 'frozen'],
+    priceIndex: 0.9,
+    aisleOrder: [
+      'bakery',
+      'fruit-veg',
+      'cupboard',
+      'herbs-spices',
+      'world-foods',
+      'meat-fish',
+      'dairy-eggs',
+      'frozen',
+    ],
   },
-  { id: 'asda', name: 'Asda', priceIndex: 0.93, aisleOrder: STANDARD_ORDER },
-  { id: 'morrisons', name: 'Morrisons', priceIndex: 0.96, aisleOrder: STANDARD_ORDER },
-  { id: 'tesco', name: 'Tesco', priceIndex: 1.0, aisleOrder: STANDARD_ORDER },
-  { id: 'sainsburys', name: "Sainsbury's", priceIndex: 1.04, aisleOrder: STANDARD_ORDER },
+  { id: 'dia', name: 'Dia', priceIndex: 0.94, aisleOrder: DEFAULT_ORDER },
+  { id: 'alcampo', name: 'Alcampo', priceIndex: 0.97, aisleOrder: DEFAULT_ORDER },
+  { id: 'mercadona', name: 'Mercadona', priceIndex: 1.0, aisleOrder: DEFAULT_ORDER },
+  { id: 'carrefour', name: 'Carrefour', priceIndex: 1.03, aisleOrder: DEFAULT_ORDER },
   {
-    id: 'waitrose',
-    name: 'Waitrose',
-    priceIndex: 1.24,
-    aisleOrder: ['fruit-veg', 'meat-fish', 'dairy-eggs', 'bakery', 'world-foods', 'cupboard', 'herbs-spices', 'frozen'],
+    id: 'corte-ingles',
+    name: 'El Corte Inglés',
+    priceIndex: 1.28,
+    aisleOrder: [
+      'fruit-veg',
+      'meat-fish',
+      'dairy-eggs',
+      'bakery',
+      'world-foods',
+      'cupboard',
+      'herbs-spices',
+      'frozen',
+    ],
   },
 ];
 
-export const DEFAULT_SUPERMARKET_ID = 'tesco';
+export const DEFAULT_SUPERMARKET_ID = 'mercadona';
 
 export function findSupermarket(id: string): Supermarket | undefined {
   return SUPERMARKETS.find((s) => s.id === id);
@@ -70,6 +98,6 @@ export function findSupermarket(id: string): Supermarket | undefined {
  */
 export function resolveSupermarket(id: string): Supermarket {
   const found = findSupermarket(id) ?? findSupermarket(DEFAULT_SUPERMARKET_ID);
-  if (!found) throw new Error('Supermarket catalog is empty');
+  if (!found) throw new Error('El catálogo de supermercados está vacío');
   return found;
 }

@@ -33,7 +33,7 @@ export function Stepper({
         <Pressable
           testID={testID ? `${testID}-minus` : undefined}
           accessibilityRole="button"
-          accessibilityLabel={`Decrease ${label ?? 'value'}`}
+          accessibilityLabel={`Reducir ${label ?? 'valor'}`}
           disabled={value <= min}
           onPress={decrement}
           style={({ pressed }) => [styles.button, value <= min && styles.disabled, pressed && styles.pressed]}
@@ -46,7 +46,7 @@ export function Stepper({
         <Pressable
           testID={testID ? `${testID}-plus` : undefined}
           accessibilityRole="button"
-          accessibilityLabel={`Increase ${label ?? 'value'}`}
+          accessibilityLabel={`Aumentar ${label ?? 'valor'}`}
           disabled={value >= max}
           onPress={increment}
           style={({ pressed }) => [styles.button, value >= max && styles.disabled, pressed && styles.pressed]}

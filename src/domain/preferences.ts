@@ -1,32 +1,20 @@
 import { DEFAULT_SUPERMARKET_ID } from '@/data/supermarkets';
+import { ALLERGEN_OPTIONS, APPLIANCE_OPTIONS, DIET_OPTIONS } from '@/domain/labels';
 import { clampDinners, clampServings } from '@/domain/planner';
-import type { AllergenId, ApplianceId, DietId, Preferences } from '@/domain/types';
+import type { Preferences } from '@/domain/types';
 
-export const DIET_OPTIONS: { id: DietId; label: string; blurb: string; emoji: string }[] = [
-  { id: 'omnivore', label: 'Everything', blurb: 'No restrictions', emoji: '🍽️' },
-  { id: 'pescatarian', label: 'Pescatarian', blurb: 'Fish, no meat', emoji: '🐟' },
-  { id: 'vegetarian', label: 'Vegetarian', blurb: 'No meat or fish', emoji: '🥕' },
-  { id: 'vegan', label: 'Vegan', blurb: 'Fully plant-based', emoji: '🌱' },
-];
-
-export const APPLIANCE_OPTIONS: { id: ApplianceId; label: string; emoji: string }[] = [
-  { id: 'hob', label: 'Hob', emoji: '🔥' },
-  { id: 'oven', label: 'Oven', emoji: '🔲' },
-  { id: 'air-fryer', label: 'Air fryer', emoji: '🌀' },
-  { id: 'slow-cooker', label: 'Slow cooker', emoji: '🍲' },
-  { id: 'microwave', label: 'Microwave', emoji: '📻' },
-];
-
-export const ALLERGEN_OPTIONS: { id: AllergenId; label: string }[] = [
-  { id: 'gluten', label: 'Gluten' },
-  { id: 'dairy', label: 'Dairy' },
-  { id: 'nuts', label: 'Nuts' },
-  { id: 'egg', label: 'Egg' },
-  { id: 'soy', label: 'Soy' },
-  { id: 'shellfish', label: 'Shellfish' },
-];
-
-export const HOUSEHOLD_OPTIONS = [1, 2, 4, 6];
+// Re-exported so screens can keep importing options and labels from one place.
+export {
+  ALLERGEN_OPTIONS,
+  allergenLabel,
+  APPLIANCE_OPTIONS,
+  applianceLabel,
+  CUISINE_LABELS,
+  cuisineLabel,
+  DIET_OPTIONS,
+  dietLabel,
+  HOUSEHOLD_OPTIONS,
+} from '@/domain/labels';
 
 export const DEFAULT_PREFERENCES: Preferences = {
   diet: 'omnivore',
@@ -34,7 +22,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   avoidedAllergens: [],
   appliances: ['hob', 'oven'],
   householdSize: 2,
-  weeklyBudget: 45,
+  weeklyBudget: 50,
   supermarketId: DEFAULT_SUPERMARKET_ID,
   dinnersPerWeek: 5,
   maxCookMinutes: 0,
@@ -56,8 +44,7 @@ export function normalizePreferences(input: Partial<Preferences> | null | undefi
     : DEFAULT_PREFERENCES.appliances;
 
   return {
-    diet:
-      source.diet && validDiets.includes(source.diet) ? source.diet : DEFAULT_PREFERENCES.diet,
+    diet: source.diet && validDiets.includes(source.diet) ? source.diet : DEFAULT_PREFERENCES.diet,
     dislikedIngredientIds: Array.isArray(source.dislikedIngredientIds)
       ? [...new Set(source.dislikedIngredientIds.filter((id) => typeof id === 'string'))]
       : [],
@@ -88,12 +75,4 @@ export function normalizePreferences(input: Partial<Preferences> | null | undefi
         ? Number(source.maxCookMinutes)
         : DEFAULT_PREFERENCES.maxCookMinutes,
   };
-}
-
-export function dietLabel(diet: DietId): string {
-  return DIET_OPTIONS.find((option) => option.id === diet)?.label ?? diet;
-}
-
-export function applianceLabel(appliance: ApplianceId): string {
-  return APPLIANCE_OPTIONS.find((option) => option.id === appliance)?.label ?? appliance;
 }

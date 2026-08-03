@@ -43,7 +43,7 @@ describe('the week view', () => {
   it('shows the running shop total against the budget', async () => {
     await renderPlan();
     expect(screen.getByTestId('budget-bar')).toBeOnTheScreen();
-    expect(screen.getByTestId('budget-total')).toHaveTextContent(/^£\d+\.\d{2}$/);
+    expect(screen.getByTestId('budget-total')).toHaveTextContent(/^\d+,\d{2} €$/);
   });
 });
 
@@ -143,6 +143,6 @@ describe('when nothing matches', () => {
     renderRouter('app', { initialUrl: '/' });
     await waitFor(() => expect(screen.getByTestId('plan-screen')).toBeOnTheScreen());
 
-    expect(screen.getByText(/No recipes match your current preferences/)).toBeOnTheScreen();
+    expect(screen.getByText(/Ninguna receta encaja con tus preferencias/)).toBeOnTheScreen();
   });
 });

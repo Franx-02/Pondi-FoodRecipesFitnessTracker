@@ -11,11 +11,11 @@ interface NutritionRowProps {
 /** Herbi shows calories plus the macro breakdown on every recipe. */
 export function NutritionRow({ nutrition, caption }: NutritionRowProps) {
   const cells = [
-    { label: 'Calories', value: `${nutrition.calories}`, testID: 'nutrition-calories' },
-    { label: 'Protein', value: `${nutrition.protein}g`, testID: 'nutrition-protein' },
-    { label: 'Carbs', value: `${nutrition.carbs}g`, testID: 'nutrition-carbs' },
-    { label: 'Fat', value: `${nutrition.fat}g`, testID: 'nutrition-fat' },
-    { label: 'Fibre', value: `${nutrition.fibre}g`, testID: 'nutrition-fibre' },
+    { label: 'Calorías', value: `${nutrition.calories}`, testID: 'nutrition-calories' },
+    { label: 'Proteína', value: `${nutrition.protein} g`, testID: 'nutrition-protein' },
+    { label: 'Carbos', value: `${nutrition.carbs} g`, testID: 'nutrition-carbs' },
+    { label: 'Grasa', value: `${nutrition.fat} g`, testID: 'nutrition-fat' },
+    { label: 'Fibra', value: `${nutrition.fibre} g`, testID: 'nutrition-fibre' },
   ];
 
   return (

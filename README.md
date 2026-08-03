@@ -4,8 +4,9 @@ A mobile app (iOS + Android) that plans a week of dinners around how you eat,
 what you cook with and what you can spend, then turns the week into a shopping
 list sorted by your supermarket's aisles.
 
-Built with Expo (React Native) and TypeScript. All logic runs on-device — there
-is no backend and no network call.
+The app is in Spanish and prices everything in euros against Spanish
+supermarkets. Built with Expo (React Native) and TypeScript; all logic runs
+on-device — there is no backend and no network call.
 
 ## What it does
 
@@ -49,7 +50,7 @@ npm run test:integration # screens driven through expo-router
 npm run test:coverage
 ```
 
-281 tests across 20 suites; ~97% statement coverage.
+288 tests across 20 suites; ~97% statement coverage.
 
 The unit suites cover the catalog's integrity (every recipe's diet and allergen
 profile is *derived* from its ingredients, so the two cannot drift), pricing,
@@ -65,6 +66,7 @@ fact, and surviving a restart with corrupt stored data.
 ```
 app/                 expo-router routes (onboarding, tabs, recipe detail)
 src/domain/          pure logic: planner, pricing, shopping, budget, filters
+src/domain/labels.ts display names for the domain enums, in Spanish
 src/data/            recipe, ingredient and supermarket catalogs
 src/store/           zustand store, persisted to AsyncStorage
 src/components/      shared UI
@@ -79,7 +81,7 @@ planning rules be tested directly.
 ### Two costs, deliberately
 
 `estimateRecipeCost` is the proportional value of what a recipe uses — two
-cloves' share of a bulb of garlic. It is what recipe cards and the detail screen
+cloves' share of a head of garlic. It is what recipe cards and the detail screen
 show.
 
 The shopping list total is what you actually pay: quantities are pooled across
@@ -101,8 +103,9 @@ suggests something the household said it cannot eat.
 
 ## Data
 
-The catalog holds 38 dinner recipes and ~120 ingredients with pack sizes and UK
-shelf prices, plus seven supermarkets that each scale those prices and order the
-list for their own aisle layout. Recipe imagery is a deterministic colour-and-
+The catalog holds 38 dinner recipes and ~120 ingredients with pack sizes and
+Spanish shelf prices in euros, plus seven retailers — Mercadona, Carrefour,
+Lidl, Aldi, Dia, Alcampo and El Corte Inglés — that each scale those prices and
+order the list for their own aisle layout. Recipe imagery is a deterministic colour-and-
 glyph tile derived from the recipe, so the app ships no image assets and works
 entirely offline.

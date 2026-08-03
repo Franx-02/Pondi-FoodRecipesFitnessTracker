@@ -39,16 +39,16 @@ describe('tab navigation', () => {
     renderRouter('app', { initialUrl: '/' });
     await waitFor(() => expect(screen.getByTestId('plan-screen')).toBeOnTheScreen());
 
-    await user.press(screen.getByLabelText(/Discover/));
+    await user.press(screen.getByLabelText(/Descubrir/));
     await waitFor(() => expect(screen.getByTestId('discover-screen')).toBeOnTheScreen());
 
-    await user.press(screen.getByLabelText(/Shopping/));
+    await user.press(screen.getByLabelText(/Compra/));
     await waitFor(() => expect(screen.getByTestId('shopping-screen')).toBeOnTheScreen());
 
-    await user.press(screen.getByLabelText(/Profile/));
+    await user.press(screen.getByLabelText(/Perfil/));
     await waitFor(() => expect(screen.getByTestId('profile-screen')).toBeOnTheScreen());
 
-    await user.press(screen.getByLabelText(/Plan/));
+    await user.press(screen.getByLabelText(/^Plan/));
     await waitFor(() => expect(screen.getByTestId('plan-screen')).toBeOnTheScreen());
   });
 });

@@ -1,6 +1,8 @@
 import { DEFAULT_SUPERMARKET_ID, findSupermarket, resolveSupermarket } from '@/data/supermarkets';
 import {
+  allergenLabel,
   applianceLabel,
+  cuisineLabel,
   DEFAULT_PREFERENCES,
   dietLabel,
   normalizePreferences,
@@ -111,17 +113,22 @@ describe('supermarket resolution', () => {
 
   it('falls back to the default rather than throwing', () => {
     expect(resolveSupermarket('not-a-shop').id).toBe(DEFAULT_SUPERMARKET_ID);
+    expect(DEFAULT_SUPERMARKET_ID).toBe('mercadona');
   });
 });
 
 describe('labels', () => {
-  it('names diets and appliances', () => {
-    expect(dietLabel('vegan')).toBe('Vegan');
-    expect(applianceLabel('air-fryer')).toBe('Air fryer');
+  it('names diets, appliances, allergens and cuisines in Spanish', () => {
+    expect(dietLabel('vegan')).toBe('Vegana');
+    expect(applianceLabel('air-fryer')).toBe('Freidora de aire');
+    expect(allergenLabel('shellfish')).toBe('Marisco');
+    expect(cuisineLabel('mediterranean')).toBe('Mediterránea');
   });
 
   it('falls back to the raw id when unknown', () => {
     expect(dietLabel('mystery' as never)).toBe('mystery');
     expect(applianceLabel('mystery' as never)).toBe('mystery');
+    expect(allergenLabel('mystery' as never)).toBe('mystery');
+    expect(cuisineLabel('mystery' as never)).toBe('mystery');
   });
 });

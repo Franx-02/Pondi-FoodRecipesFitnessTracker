@@ -22,9 +22,9 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Plan', tabBarIcon: icon('🗓️') }} />
-      <Tabs.Screen name="discover" options={{ title: 'Discover', tabBarIcon: icon('✨') }} />
-      <Tabs.Screen name="shopping" options={{ title: 'Shopping', tabBarIcon: icon('🛒') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('👤') }} />
+      <Tabs.Screen name="discover" options={{ title: 'Descubrir', tabBarIcon: icon('✨') }} />
+      <Tabs.Screen name="shopping" options={{ title: 'Compra', tabBarIcon: icon('🛒') }} />
+      <Tabs.Screen name="profile" options={{ title: 'Perfil', tabBarIcon: icon('👤') }} />
     </Tabs>
   );
 }

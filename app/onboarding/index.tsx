@@ -6,9 +6,21 @@ import { Screen } from '@/components/Screen';
 import { colors, radius, spacing, typography } from '@/theme/theme';
 
 const HIGHLIGHTS = [
-  { emoji: '🗓️', title: 'A week of dinners in minutes', body: 'Tell us how you eat and Herbi builds the plan.' },
-  { emoji: '💷', title: 'Know the cost before you shop', body: 'Your total updates as you build the week.' },
-  { emoji: '🛒', title: 'A list sorted by aisle', body: 'Everything grouped the way your shop is laid out.' },
+  {
+    emoji: '🗓️',
+    title: 'Una semana de cenas en minutos',
+    body: 'Cuéntanos cómo comes y Herbi arma el plan.',
+  },
+  {
+    emoji: '💶',
+    title: 'Sabes lo que cuesta antes de comprar',
+    body: 'El total se actualiza mientras montas la semana.',
+  },
+  {
+    emoji: '🛒',
+    title: 'Una lista ordenada por pasillos',
+    body: 'Todo agrupado como está tu supermercado.',
+  },
 ];
 
 export default function Welcome() {
@@ -18,9 +30,9 @@ export default function Welcome() {
     <Screen scroll testID="welcome-screen">
       <View style={styles.hero}>
         <Text style={styles.logo}>herbi</Text>
-        <Text style={styles.headline}>Dinner, sorted.</Text>
+        <Text style={styles.headline}>La cena, resuelta.</Text>
         <Text style={styles.sub}>
-          Answer a few questions and Herbi plans your week, prices your shop and writes the list.
+          Responde a unas preguntas y Herbi planifica tu semana, calcula la compra y escribe la lista.
         </Text>
       </View>
 
@@ -37,12 +49,12 @@ export default function Welcome() {
       </View>
 
       <AppButton
-        label="Get started"
+        label="Empezar"
         testID="get-started"
         onPress={() => router.push('/onboarding/household')}
         style={styles.cta}
       />
-      <Text style={styles.legal}>7 days free, then choose a plan. Cancel any time.</Text>
+      <Text style={styles.legal}>7 días gratis y luego eliges plan. Cancelas cuando quieras.</Text>
     </Screen>
   );
 }

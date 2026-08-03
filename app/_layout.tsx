@@ -36,7 +36,7 @@ function Splash() {
   return (
     <View testID="splash" style={styles.splash}>
       <Text style={styles.logo}>herbi</Text>
-      <Text style={styles.tagline}>Dinner, sorted.</Text>
+      <Text style={styles.tagline}>La cena, resuelta.</Text>
       <ActivityIndicator color={colors.surface} style={styles.spinner} />
     </View>
   );

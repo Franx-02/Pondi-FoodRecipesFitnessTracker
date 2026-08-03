@@ -64,7 +64,11 @@ describe('dislike filtering', () => {
       prefs({ dislikedIngredientIds: ['mushroom'] }),
       CATALOG.ingredients
     );
-    expect(reasons).toContainEqual({ kind: 'disliked', ingredientId: 'mushroom', name: 'Mushrooms' });
+    expect(reasons).toContainEqual({
+      kind: 'disliked',
+      ingredientId: 'mushroom',
+      name: 'Champiñones',
+    });
   });
 
   it('excludes disliked ingredients across the whole pool', () => {
@@ -138,6 +142,17 @@ describe('reasons', () => {
 
   it('is empty for a recipe that fits', () => {
     expect(ineligibilityReasons(recipeById('carbonara'), prefs(), CATALOG.ingredients)).toEqual([]);
+  });
+
+  it('describes reasons in Spanish', () => {
+    const reasons = ineligibilityReasons(
+      recipeById('mushroom-risotto'),
+      prefs({ diet: 'vegan', dislikedIngredientIds: ['mushroom'] }),
+      CATALOG.ingredients
+    );
+    const described = reasons.map(describeReason);
+    expect(described).toContain('No es apta para la dieta vegana');
+    expect(described).toContain('Lleva champiñones');
   });
 
   it('describes every reason as readable text', () => {

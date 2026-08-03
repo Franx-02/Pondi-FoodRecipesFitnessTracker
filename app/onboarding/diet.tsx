@@ -15,8 +15,8 @@ export default function DietStep() {
       testID="diet-screen"
       step={2}
       totalSteps={7}
-      title="How do you eat?"
-      subtitle="Only recipes that match will ever reach your plan."
+      title="¿Cómo comes?"
+      subtitle="Solo llegarán a tu plan recetas que encajen."
       onPrimary={() => router.push('/onboarding/allergens')}
     >
       {DIET_OPTIONS.map((option) => (

@@ -17,7 +17,7 @@ import { Screen } from '@/components/Screen';
 import { CATALOG } from '@/data/catalog';
 import { eligibleRecipes } from '@/domain/filters';
 import { rankByAffinity } from '@/domain/planner';
-import { estimateCostPerServing } from '@/domain/pricing';
+import { estimateCostPerServing, formatMoney } from '@/domain/pricing';
 import { formatDuration } from '@/domain/units';
 import type { Recipe } from '@/domain/types';
 import { useHerbiStore, useSupermarket } from '@/store/useHerbiStore';
@@ -67,8 +67,8 @@ export default function DiscoverScreen() {
     const day = addToFirstFreeDay(recipe.id);
     setNotice(
       day === undefined
-        ? 'Your week is full — remove a dinner on the Plan tab to add another.'
-        : `${recipe.title} added to your week.`
+        ? 'Tu semana está completa: quita una cena en la pestaña Plan para añadir otra.'
+        : `${recipe.title} se ha añadido a tu semana.`
     );
     reset();
   };
@@ -101,9 +101,9 @@ export default function DiscoverScreen() {
 
   return (
     <Screen scroll testID="discover-screen">
-      <Text style={styles.title}>Discover</Text>
+      <Text style={styles.title}>Descubrir</Text>
       <Text style={styles.subtitle}>
-        Swipe through dinners that fit your week. Tap a card for the full recipe.
+        Desliza entre cenas que encajan en tu semana. Toca una tarjeta para ver la receta.
       </Text>
 
       {notice ? (
@@ -132,7 +132,7 @@ export default function DiscoverScreen() {
               <Pressable
                 testID="discover-open"
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${current.title}`}
+                accessibilityLabel={`Abrir ${current.title}`}
                 onPress={() => router.push(`/recipe/${current.id}`)}
                 style={styles.cardPress}
               >
@@ -149,16 +149,18 @@ export default function DiscoverScreen() {
                   <View style={styles.chips}>
                     <Chip label={formatDuration(current.prepMinutes + current.cookMinutes)} />
                     <Chip
-                      label={`${estimateCostPerServing(
-                        current,
-                        preferences.householdSize,
-                        supermarket,
-                        CATALOG.ingredients
-                      ).toFixed(2)} a serving`}
+                      label={`${formatMoney(
+                        estimateCostPerServing(
+                          current,
+                          preferences.householdSize,
+                          supermarket,
+                          CATALOG.ingredients
+                        )
+                      )} por ración`}
                       tone="accent"
                     />
                     <Chip label={`${current.nutritionPerServing.calories} kcal`} />
-                    <Chip label={`${current.nutritionPerServing.protein}g protein`} />
+                    <Chip label={`${current.nutritionPerServing.protein} g de proteína`} />
                   </View>
                 </View>
               </Pressable>
@@ -169,7 +171,7 @@ export default function DiscoverScreen() {
             <Pressable
               testID="discover-skip"
               accessibilityRole="button"
-              accessibilityLabel={`Skip ${current.title}`}
+              accessibilityLabel={`Saltar ${current.title}`}
               onPress={() => handleSkip(current)}
               style={({ pressed }) => [styles.circle, styles.skip, pressed && styles.pressed]}
             >
@@ -178,7 +180,7 @@ export default function DiscoverScreen() {
             <Pressable
               testID="discover-favourite"
               accessibilityRole="button"
-              accessibilityLabel={`Save ${current.title}`}
+              accessibilityLabel={`Guardar ${current.title}`}
               onPress={() => toggleFavourite(current.id)}
               style={({ pressed }) => [styles.circle, styles.fav, pressed && styles.pressed]}
             >
@@ -187,23 +189,23 @@ export default function DiscoverScreen() {
             <Pressable
               testID="discover-add"
               accessibilityRole="button"
-              accessibilityLabel={`Add ${current.title} to my week`}
+              accessibilityLabel={`Añadir ${current.title} a mi semana`}
               onPress={() => handleAdd(current)}
               style={({ pressed }) => [styles.circle, styles.add, pressed && styles.pressed]}
             >
               <Text style={styles.addText}>+</Text>
             </Pressable>
           </View>
-          <Text style={styles.hint}>{deck.length} dinners left to browse</Text>
+          <Text style={styles.hint}>Te quedan {deck.length} cenas por ver</Text>
         </>
       ) : (
         <View style={styles.emptyWrap}>
           <EmptyState
             testID="discover-empty"
             emoji="🍽️"
-            title="That's everything for now"
-            message="You have seen every dinner that fits your preferences. Reset the ones you skipped to go through them again."
-            actionLabel="Bring back skipped meals"
+            title="Por ahora no queda nada más"
+            message="Ya has visto todas las cenas que encajan contigo. Recupera las que saltaste para volver a verlas."
+            actionLabel="Recuperar las saltadas"
             onAction={resetDismissed}
           />
         </View>

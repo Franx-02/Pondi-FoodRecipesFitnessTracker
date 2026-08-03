@@ -12,9 +12,9 @@ import {
 } from '@/domain/pricing';
 import type { Recipe } from '@/domain/types';
 
-const tesco = resolveSupermarket('tesco');
+const mercadona = resolveSupermarket('mercadona');
 const aldi = resolveSupermarket('aldi');
-const waitrose = resolveSupermarket('waitrose');
+const corteIngles = resolveSupermarket('corte-ingles');
 
 function recipe(overrides: Partial<Recipe> = {}): Recipe {
   return {
@@ -29,7 +29,7 @@ function recipe(overrides: Partial<Recipe> = {}): Recipe {
     baseServings: 2,
     prepMinutes: 5,
     cookMinutes: 10,
-    // 1000g pack of basmati at £1.90 → £0.19 for 100g.
+    // 1000 g de arroz basmati a 2,40 € → 0,24 € por 100 g.
     ingredients: [{ ingredientId: 'basmati', quantity: 100 }],
     steps: ['a', 'b', 'c'],
     nutritionPerServing: { calories: 300, protein: 10, carbs: 40, fat: 5, fibre: 3 },
@@ -52,35 +52,35 @@ describe('roundMoney', () => {
 });
 
 describe('formatMoney', () => {
-  it('always shows two decimals with a pound sign', () => {
-    expect(formatMoney(5)).toBe('£5.00');
-    expect(formatMoney(5.5)).toBe('£5.50');
-    expect(formatMoney(0.005)).toBe('£0.01');
+  it('always shows two decimals with a comma and a euro sign', () => {
+    expect(formatMoney(5)).toBe('5,00 €');
+    expect(formatMoney(5.5)).toBe('5,50 €');
+    expect(formatMoney(0.005)).toBe('0,01 €');
   });
 });
 
 describe('unitPriceAt', () => {
   it('divides the pack price by the pack size', () => {
     const basmati = INGREDIENTS.basmati!;
-    expect(unitPriceAt(basmati, tesco)).toBeCloseTo(1.9 / 1000, 6);
+    expect(unitPriceAt(basmati, mercadona)).toBeCloseTo(2.4 / 1000, 6);
   });
 
   it('applies the retailer price index', () => {
     const basmati = INGREDIENTS.basmati!;
-    expect(unitPriceAt(basmati, aldi)).toBeLessThan(unitPriceAt(basmati, tesco));
-    expect(unitPriceAt(basmati, waitrose)).toBeGreaterThan(unitPriceAt(basmati, tesco));
+    expect(unitPriceAt(basmati, aldi)).toBeLessThan(unitPriceAt(basmati, mercadona));
+    expect(unitPriceAt(basmati, corteIngles)).toBeGreaterThan(unitPriceAt(basmati, mercadona));
   });
 
   it('returns zero rather than dividing by a zero pack size', () => {
-    expect(unitPriceAt({ ...INGREDIENTS.basmati!, packSize: 0 }, tesco)).toBe(0);
+    expect(unitPriceAt({ ...INGREDIENTS.basmati!, packSize: 0 }, mercadona)).toBe(0);
   });
 });
 
 describe('packPriceAt', () => {
   it('scales the shelf price by the retailer index', () => {
     const basmati = INGREDIENTS.basmati!;
-    expect(packPriceAt(basmati, tesco)).toBe(1.9);
-    expect(packPriceAt(basmati, aldi)).toBe(roundMoney(1.9 * 0.82));
+    expect(packPriceAt(basmati, mercadona)).toBe(2.4);
+    expect(packPriceAt(basmati, aldi)).toBe(roundMoney(2.4 * 0.88));
   });
 });
 
@@ -98,19 +98,19 @@ describe('scaleQuantity', () => {
 
 describe('estimateRecipeCost', () => {
   it('prices the proportional share of each ingredient', () => {
-    expect(estimateRecipeCost(recipe(), 2, tesco, CATALOG.ingredients)).toBe(0.19);
+    expect(estimateRecipeCost(recipe(), 2, mercadona, CATALOG.ingredients)).toBe(0.24);
   });
 
   it('doubles when the servings double', () => {
-    const single = estimateRecipeCost(recipe(), 2, tesco, CATALOG.ingredients);
-    const double = estimateRecipeCost(recipe(), 4, tesco, CATALOG.ingredients);
+    const single = estimateRecipeCost(recipe(), 2, mercadona, CATALOG.ingredients);
+    const double = estimateRecipeCost(recipe(), 4, mercadona, CATALOG.ingredients);
     expect(double).toBeCloseTo(single * 2, 2);
   });
 
   it('is cheaper at a budget retailer', () => {
     const real = CATALOG.recipes[0]!;
     expect(estimateRecipeCost(real, 2, aldi, CATALOG.ingredients)).toBeLessThan(
-      estimateRecipeCost(real, 2, waitrose, CATALOG.ingredients)
+      estimateRecipeCost(real, 2, corteIngles, CATALOG.ingredients)
     );
   });
 
@@ -121,22 +121,22 @@ describe('estimateRecipeCost', () => {
         { ingredientId: 'does-not-exist', quantity: 500 },
       ],
     });
-    expect(estimateRecipeCost(broken, 2, tesco, CATALOG.ingredients)).toBe(0.19);
+    expect(estimateRecipeCost(broken, 2, mercadona, CATALOG.ingredients)).toBe(0.24);
   });
 
   it('prices every real recipe above zero', () => {
     for (const real of CATALOG.recipes) {
-      expect(estimateRecipeCost(real, 2, tesco, CATALOG.ingredients)).toBeGreaterThan(0);
+      expect(estimateRecipeCost(real, 2, mercadona, CATALOG.ingredients)).toBeGreaterThan(0);
     }
   });
 });
 
 describe('estimateCostPerServing', () => {
   it('divides the total by the servings', () => {
-    expect(estimateCostPerServing(recipe(), 2, tesco, CATALOG.ingredients)).toBe(0.1);
+    expect(estimateCostPerServing(recipe(), 2, mercadona, CATALOG.ingredients)).toBe(0.12);
   });
 
   it('returns zero for a nonsensical serving count', () => {
-    expect(estimateCostPerServing(recipe(), 0, tesco, CATALOG.ingredients)).toBe(0);
+    expect(estimateCostPerServing(recipe(), 0, mercadona, CATALOG.ingredients)).toBe(0);
   });
 });

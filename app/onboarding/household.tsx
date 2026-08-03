@@ -21,16 +21,16 @@ export default function HouseholdStep() {
       testID="household-screen"
       step={1}
       totalSteps={TOTAL_STEPS}
-      title="Who are you cooking for?"
-      subtitle="Herbi scales every recipe and the shopping list to match."
+      title="¿Para cuántos cocinas?"
+      subtitle="Herbi ajusta cada receta y la lista de la compra a ese número."
       onPrimary={() => router.push('/onboarding/diet')}
     >
       {HOUSEHOLD_OPTIONS.map((size) => (
         <SelectCard
           key={size}
           testID={`household-${size}`}
-          label={size === 1 ? 'Just me' : `${size} people`}
-          blurb={size === 1 ? 'Recipes scaled down to one' : `Every recipe cooked for ${size}`}
+          label={size === 1 ? 'Solo yo' : `${size} personas`}
+          blurb={size === 1 ? 'Recetas ajustadas para una persona' : `Cada receta cocinada para ${size}`}
           emoji={size === 1 ? '🙂' : '👪'}
           selected={householdSize === size}
           onPress={() => setPreferences({ householdSize: size })}
@@ -38,11 +38,11 @@ export default function HouseholdStep() {
       ))}
 
       <View style={styles.divider}>
-        <Text style={styles.dividerText}>How many dinners should Herbi plan?</Text>
+        <Text style={styles.dividerText}>¿Cuántas cenas quieres que planifique?</Text>
       </View>
       <Stepper
         testID="dinners-stepper"
-        label="Dinners a week"
+        label="Cenas por semana"
         value={dinnersPerWeek}
         min={1}
         max={7}

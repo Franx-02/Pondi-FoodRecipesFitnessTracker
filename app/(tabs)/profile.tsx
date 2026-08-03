@@ -35,24 +35,24 @@ export default function ProfileScreen() {
 
   return (
     <Screen scroll testID="profile-screen">
-      <Text style={styles.title}>Your profile</Text>
+      <Text style={styles.title}>Tu perfil</Text>
       <Text testID="matching-count" style={styles.subtitle}>
-        {matching} of {CATALOG.recipes.length} recipes match how you eat
+        {matching} de {CATALOG.recipes.length} recetas encajan con cómo comes
       </Text>
 
       <View style={styles.section}>
-        <SectionHeader title="This week's average dinner" subtitle="Per serving, across your plan" />
+        <SectionHeader title="Media de tus cenas" subtitle="Por ración, en toda la semana" />
         <View style={styles.spaced}>
           <NutritionRow nutrition={nutrition} />
         </View>
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Household" />
+        <SectionHeader title="Tu casa" />
         <View style={styles.spaced}>
           <Stepper
             testID="profile-household"
-            label="People to cook for"
+            label="Personas"
             value={preferences.householdSize}
             min={1}
             max={12}
@@ -62,7 +62,7 @@ export default function ProfileScreen() {
         <View style={styles.spaced}>
           <Stepper
             testID="profile-dinners"
-            label="Dinners a week"
+            label="Cenas por semana"
             value={preferences.dinnersPerWeek}
             min={1}
             max={7}
@@ -72,7 +72,7 @@ export default function ProfileScreen() {
         <View style={styles.spaced}>
           <Stepper
             testID="profile-budget"
-            label="Weekly budget"
+            label="Presupuesto semanal"
             value={preferences.weeklyBudget}
             min={10}
             max={200}
@@ -84,7 +84,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Diet" />
+        <SectionHeader title="Dieta" />
         <View style={styles.stack}>
           {DIET_OPTIONS.map((option) => (
             <SelectCard
@@ -101,7 +101,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Avoid" subtitle="Allergens Herbi keeps off your plan entirely" />
+        <SectionHeader title="Evitar" subtitle="Alérgenos que Herbi deja fuera del plan por completo" />
         <View style={styles.chips}>
           {ALLERGEN_OPTIONS.map((option) => (
             <Chip
@@ -116,7 +116,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Foods you don't eat" />
+        <SectionHeader title="Lo que no comes" />
         <View style={styles.chips}>
           {COMMON_DISLIKES.map((id) => {
             const ingredient = INGREDIENTS[id];
@@ -135,7 +135,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Appliances" />
+        <SectionHeader title="Electrodomésticos" />
         <View style={styles.chips}>
           {APPLIANCE_OPTIONS.map((option) => (
             <Chip
@@ -150,7 +150,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Supermarket" subtitle="Sets your prices and aisle order" />
+        <SectionHeader title="Supermercado" subtitle="Fija tus precios y el orden de los pasillos" />
         <View style={styles.chips}>
           {SUPERMARKETS.map((supermarket) => (
             <Chip
@@ -165,10 +165,10 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Saved recipes" trailing={`${favourites.length}`} />
+        <SectionHeader title="Recetas guardadas" trailing={`${favourites.length}`} />
         <View style={styles.spaced}>
           {favourites.length === 0 ? (
-            <Text style={styles.muted}>Tap the heart in Discover to save a recipe for later.</Text>
+            <Text style={styles.muted}>Toca el corazón en Descubrir para guardar una receta.</Text>
           ) : (
             <View style={styles.chips}>
               {favourites.map((id) => {
@@ -189,9 +189,9 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <AppButton label="Bring back skipped meals" variant="secondary" onPress={resetDismissed} />
+        <AppButton label="Recuperar las saltadas" variant="secondary" onPress={resetDismissed} />
         <AppButton
-          label="Start over"
+          label="Empezar de cero"
           variant="danger"
           testID="reset-all"
           onPress={() => {

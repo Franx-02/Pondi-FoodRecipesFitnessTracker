@@ -28,9 +28,9 @@ export default function BudgetStep() {
       testID="budget-screen"
       step={7}
       totalSteps={7}
-      title="What's your weekly budget?"
-      subtitle={`Herbi keeps your ${supermarket.name} shop under this figure.`}
-      primaryLabel="Build my plan"
+      title="¿Cuál es tu presupuesto semanal?"
+      subtitle={`Herbi mantendrá tu compra en ${supermarket.name} por debajo de esta cifra.`}
+      primaryLabel="Crear mi plan"
       onPrimary={finish}
     >
       <View style={styles.card}>
@@ -38,14 +38,14 @@ export default function BudgetStep() {
           {formatMoney(preferences.weeklyBudget)}
         </Text>
         <Text style={styles.perServing}>
-          {formatMoney(perServing)} a serving across {totalServings}{' '}
-          {totalServings === 1 ? 'serving' : 'servings'}
+          {formatMoney(perServing)} por ración en {totalServings}{' '}
+          {totalServings === 1 ? 'ración' : 'raciones'}
         </Text>
       </View>
 
       <Stepper
         testID="budget-stepper"
-        label="Weekly budget"
+        label="Presupuesto semanal"
         value={preferences.weeklyBudget}
         min={10}
         max={200}
@@ -55,8 +55,8 @@ export default function BudgetStep() {
       />
 
       <Text style={styles.hint}>
-        If a week comes out over budget, Herbi swaps the priciest dinner for something cheaper that
-        still fits your preferences.
+        Si una semana se pasa de presupuesto, Herbi cambia la cena más cara por otra más barata que
+        siga encajando con tus preferencias.
       </Text>
     </OnboardingStep>
   );

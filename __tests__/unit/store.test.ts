@@ -225,7 +225,7 @@ describe('selectors', () => {
 
   it('falls back to the default for an unknown supermarket', () => {
     store().setPreferences({ supermarketId: 'not-a-shop' });
-    expect(selectSupermarket(store()).id).toBe('tesco');
+    expect(selectSupermarket(store()).id).toBe('mercadona');
   });
 
   it('derives a shopping list from the plan', () => {
@@ -239,7 +239,7 @@ describe('selectors', () => {
   });
 
   it('reprices when the supermarket changes', () => {
-    store().setPreferences({ supermarketId: 'waitrose' });
+    store().setPreferences({ supermarketId: 'corte-ingles' });
     const dear = selectShoppingList(store()).total;
     store().setPreferences({ supermarketId: 'aldi' });
     expect(selectShoppingList(store()).total).toBeLessThan(dear);

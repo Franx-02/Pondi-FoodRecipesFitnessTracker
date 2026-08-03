@@ -17,8 +17,8 @@ export default function AppliancesStep() {
       testID="appliances-screen"
       step={5}
       totalSteps={7}
-      title="What do you cook with?"
-      subtitle="Herbi only suggests meals you can actually make."
+      title="¿Con qué cocinas?"
+      subtitle="Herbi solo sugiere platos que puedas hacer de verdad."
       primaryDisabled={appliances.length === 0}
       onPrimary={() => router.push('/onboarding/supermarket')}
     >
@@ -32,7 +32,7 @@ export default function AppliancesStep() {
           onPress={() => toggleAppliance(option.id)}
         />
       ))}
-      <Text style={styles.hint}>Pick at least one — most people start with a hob and an oven.</Text>
+      <Text style={styles.hint}>Elige al menos uno. Lo habitual es empezar con fuegos y horno.</Text>
     </OnboardingStep>
   );
 }

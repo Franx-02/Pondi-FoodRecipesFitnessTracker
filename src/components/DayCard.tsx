@@ -43,7 +43,7 @@ export function DayCard({
           </Text>
           <Text style={styles.meta}>
             {formatDuration(recipe.prepMinutes + recipe.cookMinutes)} · {servings}{' '}
-            {servings === 1 ? 'serving' : 'servings'} · {formatMoney(cost)}
+            {servings === 1 ? 'ración' : 'raciones'} · {formatMoney(cost)}
           </Text>
         </View>
       </Pressable>
@@ -51,20 +51,20 @@ export function DayCard({
         <Pressable
           testID={`day-swap-${dayIndex}`}
           accessibilityRole="button"
-          accessibilityLabel={`Swap ${dayName(dayIndex)} dinner`}
+          accessibilityLabel={`Cambiar la cena del ${dayName(dayIndex)}`}
           onPress={onSwap}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         >
-          <Text style={styles.actionText}>↻ Swap</Text>
+          <Text style={styles.actionText}>↻ Cambiar</Text>
         </Pressable>
         <Pressable
           testID={`day-remove-${dayIndex}`}
           accessibilityRole="button"
-          accessibilityLabel={`Remove ${dayName(dayIndex)} dinner`}
+          accessibilityLabel={`Quitar la cena del ${dayName(dayIndex)}`}
           onPress={onRemove}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         >
-          <Text style={[styles.actionText, styles.remove]}>Remove</Text>
+          <Text style={[styles.actionText, styles.remove]}>Quitar</Text>
         </Pressable>
       </View>
     </View>

@@ -24,7 +24,7 @@ export function OnboardingStep({
   title,
   subtitle,
   children,
-  primaryLabel = 'Continue',
+  primaryLabel = 'Continuar',
   onPrimary,
   primaryDisabled = false,
   testID,
@@ -35,12 +35,12 @@ export function OnboardingStep({
         <View style={styles.progressTrack}>
           <View
             testID="onboarding-progress"
-            accessibilityLabel={`Step ${step} of ${totalSteps}`}
+            accessibilityLabel={`Paso ${step} de ${totalSteps}`}
             style={[styles.progressFill, { width: `${(step / totalSteps) * 100}%` }]}
           />
         </View>
         <Text style={styles.stepLabel}>
-          Step {step} of {totalSteps}
+          Paso {step} de {totalSteps}
         </Text>
         <Text style={styles.title}>{title}</Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}

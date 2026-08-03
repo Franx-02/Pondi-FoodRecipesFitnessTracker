@@ -41,13 +41,13 @@ export default function PlanScreen() {
     <Screen scroll testID="plan-screen">
       <View style={styles.header}>
         <View style={styles.headerText}>
-          <Text style={styles.eyebrow}>WEEK OF {formatWeekStart(plan.weekStart).toUpperCase()}</Text>
-          <Text style={styles.title}>Your dinners</Text>
+          <Text style={styles.eyebrow}>SEMANA DEL {formatWeekStart(plan.weekStart).toUpperCase()}</Text>
+          <Text style={styles.title}>Tus cenas</Text>
         </View>
         <Pressable
           testID="regenerate-plan"
           accessibilityRole="button"
-          accessibilityLabel="Build a new week"
+          accessibilityLabel="Crear una semana nueva"
           onPress={regeneratePlan}
           style={({ pressed }) => [styles.refresh, pressed && styles.pressed]}
         >
@@ -60,16 +60,16 @@ export default function PlanScreen() {
       {poolSize === 0 ? (
         <View style={styles.warning}>
           <Text style={styles.warningText}>
-            No recipes match your current preferences. Loosen a filter in your profile to see
-            suggestions again.
+            Ninguna receta encaja con tus preferencias actuales. Relaja algún filtro en tu perfil
+            para volver a ver sugerencias.
           </Text>
         </View>
       ) : null}
 
       <View style={styles.section}>
         <SectionHeader
-          title="This week"
-          trailing={`${filled} of ${preferences.dinnersPerWeek} planned`}
+          title="Esta semana"
+          trailing={`${filled} de ${preferences.dinnersPerWeek} planificadas`}
         />
       </View>
 
@@ -91,12 +91,12 @@ export default function PlanScreen() {
               key={dayIndex}
               testID={`day-empty-${dayIndex}`}
               accessibilityRole="button"
-              accessibilityLabel={`Add a dinner for ${dayName(dayIndex)}`}
+              accessibilityLabel={`Añadir una cena para el ${dayName(dayIndex)}`}
               onPress={() => router.push('/discover')}
               style={({ pressed }) => [styles.emptyDay, pressed && styles.pressed]}
             >
               <Text style={styles.emptyDayName}>{dayName(dayIndex).toUpperCase()}</Text>
-              <Text style={styles.emptyDayText}>+ Add a dinner</Text>
+              <Text style={styles.emptyDayText}>+ Añadir una cena</Text>
             </Pressable>
           )
         )}
@@ -107,9 +107,9 @@ export default function PlanScreen() {
           <EmptyState
             testID="plan-empty"
             emoji="🥕"
-            title="No dinners yet"
-            message="Build a week in one tap, or browse Discover and pick your own."
-            actionLabel="Build my week"
+            title="Todavía no hay cenas"
+            message="Crea la semana de un toque, o elige tú desde Descubrir."
+            actionLabel="Crear mi semana"
             onAction={regeneratePlan}
           />
         </View>
@@ -117,7 +117,7 @@ export default function PlanScreen() {
 
       {filled > 0 ? (
         <AppButton
-          label="See shopping list"
+          label="Ver lista de la compra"
           testID="go-shopping"
           variant="secondary"
           onPress={() => router.push('/shopping')}

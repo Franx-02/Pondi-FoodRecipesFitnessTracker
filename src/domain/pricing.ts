@@ -1,12 +1,13 @@
 import type { Catalog, Ingredient, Recipe, Supermarket } from '@/domain/types';
 
-/** Money is kept in pounds and rounded to the penny at every boundary. */
+/** Money is kept in euros and rounded to the cent at every boundary. */
 export function roundMoney(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+/** Spanish convention: comma decimal, symbol after the amount. */
 export function formatMoney(value: number): string {
-  return `£${roundMoney(value).toFixed(2)}`;
+  return `${roundMoney(value).toFixed(2).replace('.', ',')} €`;
 }
 
 export function packPriceAt(ingredient: Ingredient, supermarket: Supermarket): number {
@@ -30,7 +31,7 @@ export function scaleQuantity(quantity: number, baseServings: number, servings: 
  *
  * It is deliberately *not* the same as the shopping list total, which rounds up
  * to whole packs and shares those packs between meals. A recipe using 2 cloves
- * of garlic costs its share of the bulb here, but the shop still buys a bulb.
+ * of garlic costs its share of the head here, but the shop still buys a head.
  */
 export function estimateRecipeCost(
   recipe: Recipe,

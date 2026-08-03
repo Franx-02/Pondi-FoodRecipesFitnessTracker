@@ -1,8 +1,9 @@
-import type { Catalog, Preferences, Recipe } from '@/domain/types';
+import { allergenLabel, dietLabel } from '@/domain/labels';
+import type { AllergenId, Catalog, Preferences, Recipe } from '@/domain/types';
 
 export type IneligibleReason =
   | { kind: 'diet'; diet: Preferences['diet'] }
-  | { kind: 'allergen'; allergen: string }
+  | { kind: 'allergen'; allergen: AllergenId }
   | { kind: 'disliked'; ingredientId: string; name: string }
   | { kind: 'appliance' }
   | { kind: 'too-slow'; cookMinutes: number; limit: number };
@@ -66,14 +67,14 @@ export function eligibleRecipes(catalog: Catalog, prefs: Preferences): Recipe[] 
 export function describeReason(reason: IneligibleReason): string {
   switch (reason.kind) {
     case 'diet':
-      return `Not ${reason.diet}`;
+      return `No es apta para la dieta ${dietLabel(reason.diet).toLowerCase()}`;
     case 'allergen':
-      return `Contains ${reason.allergen}`;
+      return `Contiene ${allergenLabel(reason.allergen).toLowerCase()}`;
     case 'disliked':
-      return `Contains ${reason.name}`;
+      return `Lleva ${reason.name.toLowerCase()}`;
     case 'appliance':
-      return 'Needs an appliance you do not have';
+      return 'Necesita un electrodoméstico que no tienes';
     case 'too-slow':
-      return `Takes ${reason.cookMinutes} min, over your ${reason.limit} min limit`;
+      return `Tarda ${reason.cookMinutes} min, por encima de tu límite de ${reason.limit} min`;
   }
 }

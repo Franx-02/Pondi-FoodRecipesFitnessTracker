@@ -48,7 +48,7 @@ describe('the shopping list', () => {
   it('reprices when the supermarket changes', async () => {
     await renderShopping();
     act(() => {
-      store().setPreferences({ supermarketId: 'waitrose' });
+      store().setPreferences({ supermarketId: 'corte-ingles' });
     });
     const dear = selectShoppingList(store()).total;
     await waitFor(() =>
@@ -93,13 +93,13 @@ describe('ticking items off', () => {
   it('counts down what is left to grab', async () => {
     const user = await renderShopping();
     const total = selectShoppingList(store()).itemCount;
-    expect(screen.getByText(new RegExp(`${total} left to grab`))).toBeOnTheScreen();
+    expect(screen.getByText(new RegExp(`faltan ${total}`))).toBeOnTheScreen();
 
     const line = selectShoppingList(store()).aisles[0]!.lines[0]!;
     await user.press(screen.getByTestId(`shopping-item-${line.ingredientId}`));
 
     await waitFor(() =>
-      expect(screen.getByText(new RegExp(`${total - 1} left to grab`))).toBeOnTheScreen()
+      expect(screen.getByText(new RegExp(`faltan ${total - 1}`))).toBeOnTheScreen()
     );
   });
 

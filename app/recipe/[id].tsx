@@ -15,7 +15,7 @@ import { findRecipe } from '@/data/recipes';
 import { dayName } from '@/domain/dates';
 import { macroSplit } from '@/domain/nutrition';
 import { estimateRecipeCost, formatMoney, scaleQuantity } from '@/domain/pricing';
-import { applianceLabel } from '@/domain/preferences';
+import { allergenLabel, applianceLabel, cuisineLabel } from '@/domain/preferences';
 import { formatDuration, formatQuantity } from '@/domain/units';
 import { useHerbiStore, useSupermarket } from '@/store/useHerbiStore';
 import { colors, radius, spacing, typography } from '@/theme/theme';
@@ -41,9 +41,9 @@ export default function RecipeDetail() {
         <EmptyState
           testID="recipe-missing"
           emoji="🤔"
-          title="Recipe not found"
-          message="That recipe is no longer available."
-          actionLabel="Back to my plan"
+          title="Receta no encontrada"
+          message="Esa receta ya no está disponible."
+          actionLabel="Volver a mi plan"
           onAction={() => router.replace('/(tabs)')}
         />
       </Screen>
@@ -59,9 +59,9 @@ export default function RecipeDetail() {
     setNotice(
       day === undefined
         ? plannedMeal
-          ? 'Already on your plan this week.'
-          : 'Your week is full — remove a dinner first.'
-        : `Added to ${dayName(day)}.`
+          ? 'Ya está en tu plan de esta semana.'
+          : 'Tu semana está completa: quita antes una cena.'
+        : `Añadida al ${dayName(day)}.`
     );
   };
 
@@ -72,7 +72,7 @@ export default function RecipeDetail() {
         <Pressable
           testID="recipe-close"
           accessibilityRole="button"
-          accessibilityLabel="Close recipe"
+          accessibilityLabel="Cerrar receta"
           onPress={() => router.back()}
           style={styles.close}
         >
@@ -88,7 +88,7 @@ export default function RecipeDetail() {
           testID="recipe-favourite"
           accessibilityRole="button"
           accessibilityState={{ selected: isFavourite }}
-          accessibilityLabel={isFavourite ? 'Remove from saved' : 'Save recipe'}
+          accessibilityLabel={isFavourite ? 'Quitar de guardadas' : 'Guardar receta'}
           onPress={() => toggleFavourite(recipe.id)}
           style={styles.heart}
         >
@@ -98,28 +98,28 @@ export default function RecipeDetail() {
       <Text style={styles.summary}>{recipe.summary}</Text>
 
       <View style={styles.chips}>
-        <Chip label={`Prep ${formatDuration(recipe.prepMinutes)}`} />
-        <Chip label={`Cook ${formatDuration(recipe.cookMinutes)}`} />
-        <Chip label={recipe.cuisine} tone="accent" />
+        <Chip label={`Prep. ${formatDuration(recipe.prepMinutes)}`} />
+        <Chip label={`Cocción ${formatDuration(recipe.cookMinutes)}`} />
+        <Chip label={cuisineLabel(recipe.cuisine)} tone="accent" />
         {recipe.appliances.map((appliance) => (
           <Chip key={appliance} label={applianceLabel(appliance)} />
         ))}
         {recipe.allergens.map((allergen) => (
-          <Chip key={allergen} label={`Contains ${allergen}`} tone="warning" />
+          <Chip key={allergen} label={`Contiene ${allergenLabel(allergen).toLowerCase()}`} tone="warning" />
         ))}
       </View>
 
       <View style={styles.costCard}>
         <View>
-          <Text style={styles.costLabel}>Estimated cost at {supermarket.name}</Text>
+          <Text style={styles.costLabel}>Coste estimado en {supermarket.name}</Text>
           <Text testID="recipe-cost" style={styles.costValue}>
             {formatMoney(cost)}
           </Text>
-          <Text style={styles.costPer}>{formatMoney(cost / servings)} a serving</Text>
+          <Text style={styles.costPer}>{formatMoney(cost / servings)} por ración</Text>
         </View>
         <Stepper
           testID="recipe-servings"
-          label="Servings"
+          label="Raciones"
           value={servings}
           min={1}
           max={12}
@@ -134,7 +134,7 @@ export default function RecipeDetail() {
       ) : null}
 
       <AppButton
-        label={plannedMeal ? 'Already on your plan' : 'Add to my week'}
+        label={plannedMeal ? 'Ya está en tu plan' : 'Añadir a mi semana'}
         testID="recipe-add"
         onPress={addToWeek}
         disabled={Boolean(plannedMeal)}
@@ -142,7 +142,7 @@ export default function RecipeDetail() {
       />
 
       <View style={styles.section}>
-        <SectionHeader title="Ingredients" trailing={`for ${servings}`} />
+        <SectionHeader title="Ingredientes" trailing={`para ${servings}`} />
         <View style={styles.list}>
           {recipe.ingredients.map((line) => {
             const ingredient = CATALOG.ingredients[line.ingredientId];
@@ -165,7 +165,7 @@ export default function RecipeDetail() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Method" trailing={`${recipe.steps.length} steps`} />
+        <SectionHeader title="Elaboración" trailing={`${recipe.steps.length} pasos`} />
         <View style={styles.list}>
           {recipe.steps.map((step, index) => (
             <View key={step} testID={`step-${index}`} style={styles.step}>
@@ -179,11 +179,11 @@ export default function RecipeDetail() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Nutrition" subtitle="Per serving" />
+        <SectionHeader title="Nutrición" subtitle="Por ración" />
         <View style={styles.list}>
           <NutritionRow
             nutrition={recipe.nutritionPerServing}
-            caption={`${macros.protein}% protein · ${macros.carbs}% carbs · ${macros.fat}% fat`}
+            caption={`${macros.protein} % proteína · ${macros.carbs} % carbos · ${macros.fat} % grasa`}
           />
         </View>
       </View>

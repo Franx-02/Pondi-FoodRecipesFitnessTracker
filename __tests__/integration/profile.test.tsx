@@ -27,7 +27,7 @@ describe('matching recipes', () => {
     await renderProfile();
     const matching = eligibleRecipes(CATALOG, store().preferences).length;
     expect(screen.getByTestId('matching-count')).toHaveTextContent(
-      new RegExp(`^${matching} of ${CATALOG.recipes.length} recipes`)
+      new RegExp(`^${matching} de ${CATALOG.recipes.length} recetas`)
     );
   });
 
@@ -40,7 +40,7 @@ describe('matching recipes', () => {
     const after = eligibleRecipes(CATALOG, store().preferences).length;
     expect(after).toBeLessThan(before);
     await waitFor(() =>
-      expect(screen.getByTestId('matching-count')).toHaveTextContent(new RegExp(`^${after} of `))
+      expect(screen.getByTestId('matching-count')).toHaveTextContent(new RegExp(`^${after} de `))
     );
   });
 });
@@ -147,12 +147,12 @@ describe('saved recipes', () => {
     await user.press(screen.getByTestId('favourite-carbonara'));
 
     await waitFor(() => expect(screen.getByTestId('recipe-screen')).toBeOnTheScreen());
-    expect(screen.getByTestId('recipe-title')).toHaveTextContent('Bacon carbonara');
+    expect(screen.getByTestId('recipe-title')).toHaveTextContent('Carbonara de bacon');
   });
 
   it('prompts when there are none', async () => {
     await renderProfile();
-    expect(screen.getByText(/Tap the heart in Discover/)).toBeOnTheScreen();
+    expect(screen.getByText(/Toca el corazón en Descubrir/)).toBeOnTheScreen();
   });
 });
 

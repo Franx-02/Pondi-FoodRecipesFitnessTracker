@@ -1,4 +1,4 @@
-import { roundMoney } from '@/domain/pricing';
+import { formatMoney, roundMoney } from '@/domain/pricing';
 import { shoppingListTotal } from '@/domain/shopping';
 import type { BudgetSummary, BudgetVerdict, Catalog, Supermarket, WeekPlan } from '@/domain/types';
 
@@ -34,10 +34,10 @@ export function summarizeBudget(
 export function budgetMessage(summary: BudgetSummary): string {
   switch (summary.verdict) {
     case 'over':
-      return `£${Math.abs(summary.remaining).toFixed(2)} over budget`;
+      return `${formatMoney(Math.abs(summary.remaining))} por encima`;
     case 'on-track':
-      return `£${Math.max(0, summary.remaining).toFixed(2)} left`;
+      return `Te quedan ${formatMoney(Math.max(0, summary.remaining))}`;
     case 'under':
-      return `£${summary.remaining.toFixed(2)} under budget`;
+      return `${formatMoney(summary.remaining)} por debajo`;
   }
 }

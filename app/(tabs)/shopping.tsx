@@ -29,14 +29,14 @@ export default function ShoppingScreen() {
   if (list.itemCount === 0) {
     return (
       <Screen scroll testID="shopping-screen">
-        <Text style={styles.title}>Shopping list</Text>
+        <Text style={styles.title}>Lista de la compra</Text>
         <View style={styles.emptyWrap}>
           <EmptyState
             testID="shopping-empty"
             emoji="🛒"
-            title="Nothing to buy yet"
-            message="Plan some dinners and Herbi turns them into a list sorted by aisle."
-            actionLabel="Build my week"
+            title="Todavía no hay nada que comprar"
+            message="Planifica unas cenas y Herbi las convierte en una lista ordenada por pasillos."
+            actionLabel="Crear mi semana"
             onAction={regeneratePlan}
           />
         </View>
@@ -46,9 +46,9 @@ export default function ShoppingScreen() {
 
   return (
     <Screen scroll testID="shopping-screen">
-      <Text style={styles.title}>Shopping list</Text>
+      <Text style={styles.title}>Lista de la compra</Text>
       <Text style={styles.subtitle}>
-        {list.itemCount} items for {supermarket.name}, in aisle order · {remaining} left to grab
+        {list.itemCount} productos en {supermarket.name}, por pasillos · faltan {remaining}
       </Text>
 
       <View style={styles.budget}>
@@ -97,7 +97,7 @@ export default function ShoppingScreen() {
       ))}
 
       <View style={styles.totalRow}>
-        <Text style={styles.totalLabel}>Estimated total</Text>
+        <Text style={styles.totalLabel}>Total estimado</Text>
         <Text testID="shopping-total" style={styles.totalValue}>
           {formatMoney(list.total)}
         </Text>
@@ -109,12 +109,12 @@ export default function ShoppingScreen() {
         onPress={clearChecked}
         style={({ pressed }) => [styles.clear, pressed && styles.pressed]}
       >
-        <Text style={styles.clearText}>Uncheck everything</Text>
+        <Text style={styles.clearText}>Desmarcar todo</Text>
       </Pressable>
 
       <Text style={styles.disclaimer}>
-        Prices are estimates based on {supermarket.name} shelf prices and whole packs — two recipes
-        sharing a tin only buy one.
+        Los precios son estimaciones a partir de los precios de {supermarket.name} y de envases
+        enteros: si dos recetas comparten una lata, solo se compra una.
       </Text>
     </Screen>
   );

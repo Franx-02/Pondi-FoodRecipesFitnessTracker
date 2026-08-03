@@ -1,14 +1,29 @@
 export const DAY_NAMES = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
+  'lunes',
+  'martes',
+  'miércoles',
+  'jueves',
+  'viernes',
+  'sábado',
+  'domingo',
 ] as const;
 
-export const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
+export const DAY_SHORT = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'] as const;
+
+const MONTH_SHORT = [
+  'ene',
+  'feb',
+  'mar',
+  'abr',
+  'may',
+  'jun',
+  'jul',
+  'ago',
+  'sep',
+  'oct',
+  'nov',
+  'dic',
+] as const;
 
 export function dayName(index: number): string {
   return DAY_NAMES[((index % 7) + 7) % 7] as string;
@@ -16,6 +31,11 @@ export function dayName(index: number): string {
 
 export function dayShort(index: number): string {
   return DAY_SHORT[((index % 7) + 7) % 7] as string;
+}
+
+/** "lunes" -> "Lunes", for the start of a sentence. */
+export function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
 function toIsoDate(date: Date): string {
@@ -34,13 +54,12 @@ export function weekStartFor(date: Date = new Date()): string {
   return toIsoDate(utc);
 }
 
-/** Human label such as "Mon 3 Aug". */
+/** Human label such as "lun 3 ago". */
 export function formatWeekStart(weekStart: string): string {
   const parts = weekStart.split('-').map(Number);
   const [y, m, d] = parts;
   if (y === undefined || m === undefined || d === undefined) return weekStart;
   const date = new Date(Date.UTC(y, m - 1, d));
   if (Number.isNaN(date.getTime())) return weekStart;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${DAY_SHORT[(date.getUTCDay() + 6) % 7]} ${date.getUTCDate()} ${months[date.getUTCMonth()]}`;
+  return `${DAY_SHORT[(date.getUTCDay() + 6) % 7]} ${date.getUTCDate()} ${MONTH_SHORT[date.getUTCMonth()]}`;
 }

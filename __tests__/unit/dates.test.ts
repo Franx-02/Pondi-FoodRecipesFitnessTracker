@@ -1,20 +1,31 @@
-import { dayName, dayShort, formatWeekStart, weekStartFor } from '@/domain/dates';
+import { capitalize, dayName, dayShort, formatWeekStart, weekStartFor } from '@/domain/dates';
 
 describe('dayName / dayShort', () => {
   it('starts the week on Monday', () => {
-    expect(dayName(0)).toBe('Monday');
-    expect(dayShort(0)).toBe('Mon');
-    expect(dayName(6)).toBe('Sunday');
+    expect(dayName(0)).toBe('lunes');
+    expect(dayShort(0)).toBe('lun');
+    expect(dayName(6)).toBe('domingo');
   });
 
   it('wraps indexes beyond the week', () => {
-    expect(dayName(7)).toBe('Monday');
-    expect(dayName(8)).toBe('Tuesday');
+    expect(dayName(7)).toBe('lunes');
+    expect(dayName(8)).toBe('martes');
   });
 
   it('wraps negative indexes', () => {
-    expect(dayName(-1)).toBe('Sunday');
-    expect(dayShort(-7)).toBe('Mon');
+    expect(dayName(-1)).toBe('domingo');
+    expect(dayShort(-7)).toBe('lun');
+  });
+});
+
+describe('capitalize', () => {
+  it('upper-cases the first letter only', () => {
+    expect(capitalize('lunes')).toBe('Lunes');
+    expect(capitalize('miércoles')).toBe('Miércoles');
+  });
+
+  it('handles an empty string', () => {
+    expect(capitalize('')).toBe('');
   });
 });
 
@@ -52,8 +63,8 @@ describe('weekStartFor', () => {
 
 describe('formatWeekStart', () => {
   it('renders a readable label', () => {
-    expect(formatWeekStart('2026-08-03')).toBe('Mon 3 Aug');
-    expect(formatWeekStart('2026-12-28')).toBe('Mon 28 Dec');
+    expect(formatWeekStart('2026-08-03')).toBe('lun 3 ago');
+    expect(formatWeekStart('2026-12-28')).toBe('lun 28 dic');
   });
 
   it('returns the input unchanged when it cannot be parsed', () => {

@@ -85,7 +85,7 @@ describe('adding to the week', () => {
 
     expect(store().plan.meals.some((meal) => meal.dayIndex === 2)).toBe(true);
     await waitFor(() =>
-      expect(screen.getByTestId('discover-notice')).toHaveTextContent(/added to your week/)
+      expect(screen.getByTestId('discover-notice')).toHaveTextContent(/se ha añadido a tu semana/)
     );
   });
 
@@ -95,7 +95,7 @@ describe('adding to the week', () => {
     await user.press(screen.getByTestId('discover-add'));
 
     await waitFor(() =>
-      expect(screen.getByTestId('discover-notice')).toHaveTextContent(/Your week is full/)
+      expect(screen.getByTestId('discover-notice')).toHaveTextContent(/Tu semana está completa/)
     );
   });
 });

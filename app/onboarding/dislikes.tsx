@@ -17,9 +17,9 @@ export default function DislikesStep() {
       testID="dislikes-screen"
       step={4}
       totalSteps={7}
-      title="Anything you just don't eat?"
-      subtitle="Herbi will never put these in a recipe on your plan."
-      primaryLabel={disliked.length === 0 ? "I'll eat anything" : `Continue (${disliked.length})`}
+      title="¿Hay algo que no comes?"
+      subtitle="Herbi no pondrá nunca estos ingredientes en tu plan."
+      primaryLabel={disliked.length === 0 ? 'Como de todo' : `Continuar (${disliked.length})`}
       onPrimary={() => router.push('/onboarding/appliances')}
     >
       <View style={styles.chips}>
@@ -37,7 +37,7 @@ export default function DislikesStep() {
           );
         })}
       </View>
-      <Text style={styles.hint}>You can change any of this later in your profile.</Text>
+      <Text style={styles.hint}>Puedes cambiar todo esto luego desde tu perfil.</Text>
     </OnboardingStep>
   );
 }
